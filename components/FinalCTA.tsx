@@ -1,8 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
 import { ArrowRight, Zap } from "lucide-react";
 
 interface FinalCTAProps {
@@ -10,19 +7,10 @@ interface FinalCTAProps {
 }
 
 export default function FinalCTA({ onOpenModal }: FinalCTAProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-
   return (
     <section className="py-24 px-4">
       <div className="max-w-4xl mx-auto">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-violet-600 to-purple-700 p-12 sm:p-16 text-center shadow-2xl shadow-violet-500/30"
-        >
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-violet-600 to-purple-700 p-12 sm:p-16 text-center shadow-2xl shadow-violet-500/30">
           {/* Background decoration */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div className="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-2xl" />
@@ -67,7 +55,7 @@ export default function FinalCTA({ onOpenModal }: FinalCTAProps) {
               Без длительных контрактов · Отмена в любое время
             </p>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

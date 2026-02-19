@@ -1,8 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
 import { Zap, CheckCircle, Infinity, Clock, Globe, Smartphone } from "lucide-react";
 
 const features = [
@@ -45,19 +42,10 @@ const features = [
 ];
 
 export default function Features() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-
   return (
     <section className="py-24 px-4 bg-gray-50/50 dark:bg-white/[0.01]">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <p className="text-sm font-semibold tracking-widest uppercase text-violet-500 mb-4">
             Преимущества
           </p>
@@ -67,15 +55,12 @@ export default function Features() {
           <p className="mt-4 text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
             Никаких компромиссов. Только полноценный мобильный интернет без ограничений.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, i) => (
-            <motion.div
+          {features.map((feature) => (
+            <div
               key={feature.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.1, duration: 0.5, ease: "easeOut" }}
               className="group p-7 rounded-2xl border border-black/5 dark:border-white/5 bg-white dark:bg-white/[0.02] hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-white/5 hover:-translate-y-1 transition-all duration-300"
             >
               <div
@@ -89,7 +74,7 @@ export default function Features() {
               <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
                 {feature.description}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

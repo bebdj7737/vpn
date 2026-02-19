@@ -1,17 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Zap } from "lucide-react";
 
 interface HeroProps {
   onOpenModal: () => void;
 }
-
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.6, ease: "easeOut" as const },
-});
 
 export default function Hero({ onOpenModal }: HeroProps) {
   const bullets = [
@@ -30,37 +23,25 @@ export default function Hero({ onOpenModal }: HeroProps) {
 
       <div className="relative max-w-5xl mx-auto text-center">
         {/* Badge */}
-        <motion.div
-          {...fadeUp(0)}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 dark:text-blue-300 text-sm font-medium mb-8"
-        >
+        <div className="anim-fade-up anim-delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 dark:text-blue-300 text-sm font-medium mb-8">
           <Zap size={14} className="fill-current" />
           <span>eSIM нового поколения</span>
-        </motion.div>
+        </div>
 
         {/* Heading */}
-        <motion.h1
-          {...fadeUp(0.12)}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6"
-        >
+        <h1 className="anim-fade-up anim-delay-2 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6">
           Интернет{" "}
           <span className="gradient-text">без границ</span>
-        </motion.h1>
+        </h1>
 
         {/* Subheading */}
-        <motion.p
-          {...fadeUp(0.24)}
-          className="text-lg sm:text-xl md:text-2xl text-gray-500 dark:text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
+        <p className="anim-fade-up anim-delay-3 text-lg sm:text-xl md:text-2xl text-gray-500 dark:text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
           Мобильный интернет нового поколения. Включать что-либо дополнительно
           не нужно — просто работает.
-        </motion.p>
+        </p>
 
         {/* CTA */}
-        <motion.div
-          {...fadeUp(0.36)}
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
-        >
+        <div className="anim-fade-up anim-delay-4 flex flex-col sm:flex-row gap-4 justify-center mb-16">
           <button
             onClick={onOpenModal}
             className="group flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-black dark:bg-white text-white dark:text-black font-semibold text-base hover:opacity-80 transition-all duration-200 shadow-xl shadow-black/20 dark:shadow-white/10"
@@ -77,13 +58,10 @@ export default function Hero({ onOpenModal }: HeroProps) {
           >
             Смотреть тарифы
           </a>
-        </motion.div>
+        </div>
 
         {/* Bullets */}
-        <motion.div
-          {...fadeUp(0.48)}
-          className="flex flex-wrap justify-center gap-4 sm:gap-6"
-        >
+        <div className="anim-fade-up anim-delay-5 flex flex-wrap justify-center gap-4 sm:gap-6">
           {bullets.map((b, i) => (
             <div
               key={i}
@@ -96,13 +74,10 @@ export default function Hero({ onOpenModal }: HeroProps) {
               <span>{b}</span>
             </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Stats */}
-        <motion.div
-          {...fadeUp(0.6)}
-          className="mt-20 grid grid-cols-3 gap-8 max-w-lg mx-auto"
-        >
+        <div className="anim-fade-up anim-delay-5 mt-20 grid grid-cols-3 gap-8 max-w-lg mx-auto">
           {[
             { value: "5 мин", label: "до подключения" },
             { value: "24/7", label: "стабильная работа" },
@@ -117,7 +92,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
               </div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       {/* Bottom gradient */}

@@ -1,8 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+
 import { Check, Star } from "lucide-react";
 
 export interface Plan {
@@ -77,19 +75,10 @@ interface PricingProps {
 }
 
 export default function Pricing({ onOpenModal }: PricingProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-
   return (
     <section id="pricing" className="py-24 px-4">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <p className="text-sm font-semibold tracking-widest uppercase text-blue-500 mb-4">
             Тарифы
           </p>
@@ -99,15 +88,12 @@ export default function Pricing({ onOpenModal }: PricingProps) {
           <p className="mt-4 text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
             Прозрачные цены без скрытых платежей. Платите только за то, что нужно.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {plans.map((plan, i) => (
-            <motion.div
+          {plans.map((plan) => (
+            <div
               key={plan.id}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.1, duration: 0.6, ease: "easeOut" }}
               className={`relative rounded-2xl p-7 flex flex-col transition-all duration-300 ${
                 plan.popular
                   ? "bg-black dark:bg-white text-white dark:text-black shadow-2xl shadow-black/30 dark:shadow-white/20 scale-[1.02]"
@@ -185,7 +171,7 @@ export default function Pricing({ onOpenModal }: PricingProps) {
               >
                 Подключить
               </button>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

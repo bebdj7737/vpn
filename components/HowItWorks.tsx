@@ -1,8 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
 import { ShoppingCart, QrCode, Wifi } from "lucide-react";
 
 const steps = [
@@ -30,19 +27,10 @@ const steps = [
 ];
 
 export default function HowItWorks() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
     <section id="how-it-works" className="py-24 px-4">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <p className="text-sm font-semibold tracking-widest uppercase text-blue-500 mb-4">
             Просто и быстро
           </p>
@@ -52,17 +40,11 @@ export default function HowItWorks() {
           <p className="mt-4 text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
             Три шага — и вы уже в сети. Никаких сложностей, никаких ожиданий.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {steps.map((step, i) => (
-            <motion.div
-              key={step.number}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.15, duration: 0.6, ease: "easeOut" }}
-              className="relative group"
-            >
+            <div key={step.number} className="relative group">
               {/* Connector line */}
               {i < steps.length - 1 && (
                 <div className="hidden md:block absolute top-10 left-[calc(100%-0px)] w-full h-px bg-gradient-to-r from-blue-500/30 to-transparent z-0" />
@@ -84,10 +66,11 @@ export default function HowItWorks() {
                   {step.description}
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
     </section>
   );
 }
+

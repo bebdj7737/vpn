@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
 
 const faqs = [
@@ -47,19 +47,11 @@ const faqs = [
   },
 ];
 
-function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
+function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 15 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.05, duration: 0.4 }}
-      className="border-b border-black/5 dark:border-white/5 last:border-0"
-    >
+    <div className="border-b border-black/5 dark:border-white/5 last:border-0">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between gap-4 py-5 text-left group"
@@ -90,7 +82,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }
 
@@ -112,7 +104,7 @@ export default function FAQ() {
 
         <div className="bg-white dark:bg-white/[0.02] rounded-2xl border border-black/5 dark:border-white/5 px-6 sm:px-8">
           {faqs.map((item, i) => (
-            <FAQItem key={i} q={item.q} a={item.a} index={i} />
+            <FAQItem key={i} q={item.q} a={item.a} />
           ))}
         </div>
       </div>
